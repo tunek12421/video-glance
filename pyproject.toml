@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-glance"
+version = "0.1.0"
+description = "Let a language model look at a video without uploading it: one frame per shot on contact sheets, plus a text timeline of cuts, speech, music and loudness. Everything runs locally."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+keywords = ["video", "llm", "agents", "claude-code", "ffmpeg", "whisper", "shot-detection", "local"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=10.1",
+    "faster-whisper>=1.0",
+]
+
+[project.optional-dependencies]
+# Music detection (EfficientAT). torch is large: on Linux, prefer the CPU wheel
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+sounds = ["torch>=2.0"]
+# Run Whisper on an NVIDIA GPU (CUDA 12 / cuDNN 9 libraries for CTranslate2).
+gpu = ["nvidia-cublas-cu12", "nvidia-cudnn-cu12==9.*"]
+
+[project.scripts]
+video-glance = "video_glance.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+video_glance = ["_efficientat/LICENSE"]
